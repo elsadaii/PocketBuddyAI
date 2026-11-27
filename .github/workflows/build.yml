@@ -1,0 +1,45 @@
+
+name: Build Pocket Buddy AI APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'PocketBuddyAI-v0.2.zip'
+      - '.github/workflows/build.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Extract project ZIP
+        run: |
+          mkdir extracted
+          unzip -o PocketBuddyAI-v0.2.zip -d extracted
+          cp -r extracted/PocketBuddyAI/. .
+
+      - name: Build APK
+        run: |
+          gradle assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PocketBuddyAI-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
