@@ -37,9 +37,11 @@ jobs:
           cd "$PROJECT_DIR"
           gradle wrapper --gradle-version 8.9
           gradle assembleDebug
+          mkdir -p "$GITHUB_WORKSPACE/output"
+          find . -path "*/build/outputs/apk/debug/*.apk" -exec cp {} "$GITHUB_WORKSPACE/output/" \;
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: PocketBuddyAI-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: output/*.apk
