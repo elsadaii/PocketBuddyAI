@@ -23,12 +23,12 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
-
+        
       - name: Extract project ZIP
         run: |
           mkdir extracted
           unzip -o PocketBuddyAI-v0.2.zip -d extracted
-          cp -r extracted/PocketBuddyAI/. .
+          find extracted -name settings.gradle -o -name settings.gradle.kts
 
       - name: Build APK
         run: |
